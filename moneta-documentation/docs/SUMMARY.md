@@ -6,6 +6,7 @@
 * [Payments](payments/README.md)
   * [Accept Payment](payments/accept-payment.md)
   * [Payment Example](payments/payment-example.md)
+  * [Inline JavaScript Payment](payments/inline-javascript-payment.md)
   * [Verify Payment](payments/verify-payment.md)
   * [Payment Sub Accounts](payments/payment-sub-accounts.md)
   * [Reseller Sub Merchant System](payments/reseller-sub-merchant-system.md)

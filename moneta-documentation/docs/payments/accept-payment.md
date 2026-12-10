@@ -607,3 +607,171 @@ PIN: 1234
 OTP: 123456
 
 <table data-column-title-hidden data-view="cards"><thead><tr><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td><em>Master</em></td><td><h4><strong>5300 0000 0000 0001</strong></h4></td><td>Expiry:  01/99</td><td>CVV:  111</td></tr><tr><td><em>Visa</em></td><td><h4><strong>4000 0000 0000 0002</strong></h4></td><td>Expiry:  02/99</td><td>CVV:  222</td></tr><tr><td> <em>Verve</em></td><td><h4><strong>5061 0200 0000 0000 0004</strong></h4></td><td>Expiry:  03/99</td><td>CVV:  333</td></tr></tbody></table>
+
+### Quick Transfer Initialization Endpoint
+
+creates a payment and starts it as a bank transfer or USSD payment in one call. It returns the account number to transfer into, or the USSD code to dial, so you can show it in your own app without sending the customer to the Moneta checkout.
+
+Use it when you build your own payment screen. It applies every rule `initialize` applies (account verification, splits, sub-merchants, fees, reference). The response still includes `authorization_url`, so the customer can pay on the checkout if your screen fails.
+
+The flow:
+
+1. Your server calls `initialize-transfer` with `channel` set to `bank-transfer` or `ussd`.
+2. You show the customer the account details or USSD code from the response.
+3. The customer pays from their bank.
+4. You confirm the payment with the verify endpoint or the webhook, then fulfil the order.
+
+
+
+## Transfer Initialization
+
+<mark style="color:green;">`POST`</mark> `/api/v2/transaction/initialize-transfer`
+
+**Initialize transfer without visiting the checkout page.**
+
+**Headers**
+
+| Name            | Value                                               |
+| --------------- | --------------------------------------------------- |
+| Content-Type    | `application/json`                                  |
+| X-Service-Token |  `<`[`service_token`](./#payment-initialization)`>` |
+
+**Body**
+
+| Field                    | Required   | Description                                                                                                  |
+| ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------ |
+| `amount`                 | Yes        | Amount in kobo, e.g. `150000` for ₦1,500                                                                     |
+| `email`                  | Yes        | Customer's email address                                                                                     |
+| `callback_url`           | Yes        | Where the customer is sent after paying on the checkout                                                      |
+| `hash`                   | Yes        | The hash described above                                                                                     |
+| `channel`                | Yes        | `bank-transfer` (or `bank_transfer`) or `ussd`. `card` is refused.                                           |
+| `bank_code`              | For `ussd` | The customer's bank: its code from `GET /api/v2/banks` (e.g. `058`) or its USSD code (e.g. `737` or `*737#`) |
+| `txnref`                 | No         | Your own reference. One is generated when you leave it out.                                                  |
+| `metadata`               | No         | Extra data stored with the payment                                                                           |
+| `customerinfo`           | No         | Customer details, e.g. `{"first_name":"John","last_name":"Doe"}`                                             |
+| `use_split` / `split`    | No         | A saved split code, or a dynamic split, as for `initialize`                                                  |
+| `transaction_fee_bearer` | No         | `customer`, `merchant` or `subaccount`                                                                       |
+| `sub_merchant_id`        | No         | Resellers only: the sub-merchant the payment is for                                                          |
+| `automatic_redirect`     | No         | `true` to redirect the customer to `callback_url` automatically after payment on the checkout                |
+
+**Example with `bank-transfer`**
+
+Show the customer `account_number`, `bank_name` and `amount`. `amount` is in naira and includes any fee the customer pays, so tell them to transfer exactly that figure. The account stops taking transfers at `account_expiration`
+
+```json
+{
+  "amount": 150000,
+  "email": "customer@example.com",
+  "callback_url": "https://merchant.com/callback",
+  "channel": "bank-transfer",
+  "txnref": "ORDER_1001",
+  "hash": "<hmac_sha512 of email + amount + card + callback_url>"
+}
+```
+
+
+
+**Response**
+
+{% tabs %}
+{% tab title="200" %}
+```json
+{
+  "status": "success",
+  "responseCode": "00",
+  "message": "Transfer the exact amount to the account below to complete payment",
+  "ref_no": "ORDER_1001",
+  "authorization_url": "https://checkout.moneta.ng/api/v2/txn/isw/ORDER_1001",
+  "url": "https://merchant.com/callback",
+  "channel": "bank-transfer",
+  "mode": "live",
+  "payment_status": "pending",
+  "amount": 1522.5,
+  "original_amount": 1500,
+  "txn_fee": 22.5,
+  "stamp_duty_fee": 0,
+  "transaction_fee_bearer": "customer",
+  "account_number": "9909950377",
+  "account_name": "Moneta - Checkout",
+  "bank_name": "Providus Bank",
+  "bank_code": "101",
+  "account_expiration": "2026-12-09T14:20:00+01:00",
+  "virtual_account": { "account_number": "9909950377", "bank_name": "Providus Bank", "provider": "providus-bank", "reference": "PRV123456" },
+  "transfer_note": "Please transfer 1,522.50 NGN to 9909950377 (Providus Bank)",
+  "verify_endpoint": "/api/v2/transaction/verify/bank-transfer/ORDER_1001",
+  "automatic_redirect": false
+}
+```
+{% endtab %}
+
+{% tab title="400" %}
+```json
+{
+  "error": "Invalid request"
+}
+```
+{% endtab %}
+{% endtabs %}
+
+Example with USSD
+
+Request: the same fields, with `"channel": "ussd"` and `"bank_code": "058"`.
+
+Response (the payment fields as above, plus):
+
+```json
+{
+  "message": "Ask the customer to dial the USSD code to complete payment",
+  "channel": "ussd",
+  "ussd_code": "*737*000*1234#",
+  "bank_name": "GTBank",
+  "bank_code": "058",
+  "bank_ussd": "*737#",
+  "transfer_note": "Dial *737*000*1234# to pay 1,522.50 NGN",
+  "verify_endpoint": "/api/v2/transaction/ORDER_1001"
+}
+```
+
+Show the customer `ussd_code` to dial from the phone linked to their account at that bank.
+
+### Confirming the payment
+
+Never fulfil an order on the `initialize-transfer` response alone: `payment_status` is `pending` until the money arrives. Confirm it in one of two ways.
+
+* **Webhook (recommended):** Moneta notifies your webhook URL when the payment succeeds.
+* **Verify endpoint:** call the `verify_endpoint` from the response with your secret key. Fulfil only when the payment shows as paid.
+  * Bank transfer: `GET /api/v2/transaction/verify/bank-transfer/{ref_no}`. It returns `is_paid: true` once paid.
+  * USSD: `GET /api/v2/transaction/{ref_no}`. Check that `status` is `success`.
+
+If you poll the verify endpoint, wait about 10 seconds between calls and stop at `account_expiration`.
+
+### Errors and test mode
+
+| HTTP | responseCode | Meaning                                                                                      | What to do                                                                    |
+| ---- | ------------ | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| 200  | `11`         | Invalid hash                                                                                 | Rebuild the hash with the exact `email`, `amount` and `callback_url` you sent |
+| 400  | —            | A field is missing or invalid, `channel` is `card`, or `bank_code` is missing or has no USSD | Fix the request. For USSD, the response lists the supported banks.            |
+| 400  | `12`         | The payment could not be created                                                             | Try again                                                                     |
+| 401  | —            | Missing or wrong secret key                                                                  | Send `Authorization: Bearer <secret key>`                                     |
+| 409  | `21`         | `txnref` was used before, or the payment was already started with the other channel          | Send a new `txnref`                                                           |
+| 502  | —            | No provider could create an account or USSD code                                             | Try again, or send the customer to `authorization_url`                        |
+
+Other `initialize` errors (unverified account, invalid split, IP not allowed) come back as `initialize` sends them.
+
+**Repeated calls:** calling again with the same details within a minute returns the same payment and the same account.
+
+**Test mode** (test secret key):
+
+* Bank transfer creates a sandbox account that stays pending. Mark it paid with `POST /api/v2/mnt/virtual-accounts/test/simulate-inflow`, sending `transaction_reference` (or `account_number`) and `amount`.
+* USSD payments are marked paid straight away.
+
+**Banks that support USSD:** Access Bank, Ecobank, Fidelity Bank, First Bank, FCMB, GTBank, Heritage Bank, Jaiz Bank, Keystone Bank, Polaris Bank, Stanbic IBTC Bank, Sterling Bank, UBA, Union Bank, Unity Bank, Wema Bank, Zenith Bank.
+
+
+
+
+
+
+
+
+
