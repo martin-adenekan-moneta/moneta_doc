@@ -1,35 +1,35 @@
 # Reseller Sub Merchant System
 
-Reseller Transaction Initialization & Dynamic Split Settlement (API v2)
+To Register as a reseller, please contact moneta service management or customer service.
+
+Reseller Transaction Initialization & Dynamic Split Settlement
 
 {% hint style="warning" %}
-Settlement Eligibility Notice (Important): Reseller sub-merchant delegation and dynamic split settlement are currently supported only for BulkSettlement accounts ( settlement\_type\_id = 2 / Secondary T+1 Bulk Settlement). Individual (per-transaction) settlement is not supported for this flow.
+**Settlement Eligibility Notice** (Important): Reseller sub merchant delegation and dynamic split settlement are currently supported only for Bulk Settlement accounts . Individual (per-transaction) settlement is not supported for this flow.
 {% endhint %}
 
 ### Endpoint & Authentication
 
-[](../authentication-and-service-token.md)Authentication:&#x20;Use yourReseller [service token generated from here](../authentication-and-service-token.md) to initialize the transaction
+[](../authentication-and-service-token.md)Authentication:&#x20;Use your&#x20;Reseller [service token generated from here](../authentication-and-service-token.md) to initialize the transaction
 
 ```
-Authorization: Bearer <RESELLER_API_TOKEN> 
-Content-Type: application/json
+X-Service-Token: <RESELLER_SERVICE_TOKEN> 
 Accept: application/json
 ```
 
-#### Mode 1 — Initialize on Behalf of a Sub-Merchant (Direct Attribution)
+#### Mode 1 — Initialize on Behalf of a Sub Merchant (Direct Attribution)
 
-Use this mode when you want the**transaction record to go directly to the sub-merchant's account**\
-while splitting proceeds into the sub-merchant's specified bank accounts (or pre-configured split rule).
+Use this mode when you want the**transaction record to go directly to your sub merchant's account**&#x20;while splitting proceeds into the sub merchant's specified bank accounts (or pre-configured split rule).
 
 **How It Works**
 
-1. Authenticate with your Reseller Bearer token and MAC key.&#x20;
+1. Authenticate with your Reseller Service token.&#x20;
 2. Include `sub_merchant_id` at the top level of the request body.&#x20;
 3. Moneta verifies that your account is an active Reseller and that `sub_merchant_id` belongs to your reseller hierarchy.&#x20;
-4. &#x20;The transaction record is attributed directly to the sub-merchant while tracking your `reseller_id` and `affiliate_code` for reporting and commission.&#x20;
-5. Funds are split to the sub-merchant's accounts via split (or an existing `use_split` split code).
+4. &#x20;The transaction record is attributed directly to the sub merchant while tracking your `reseller_id` and `affiliate_code` for reporting and commission.&#x20;
+5. Funds are split to the sub merchant's accounts via split (or an existing `use_split` split code).
 
-Example A — Direct Sub-Merchant Attribution with Percentage Split
+Example A — Direct Sub Merchant Attribution with Percentage Split
 
 ```json
 { 
@@ -51,7 +51,7 @@ Example A — Direct Sub-Merchant Attribution with Percentage Split
 }
 ```
 
-**Example B** — Direct Sub-Merchant Attribution with Fixed Amount (_flat_) Split
+**Example B** — Direct Sub Merchant Attribution with Fixed Amount (_flat_) Split
 
 In&#x20;_flat_&#x20;mode, all numeric&#x20;share&#x20;values are passed in&#x20;**kobo**.
 
@@ -76,22 +76,21 @@ In&#x20;_flat_&#x20;mode, all numeric&#x20;share&#x20;values are passed in&
 ```
 
 {% hint style="info" %}
-Tip: If the sub-merchant already has a default or named split group configured on Moneta, you may omit split and pass "use\_split": "true" or "use\_split": "\<split\_code>" .
+Tip: If the sub merchant already has a default or named split group configured, you may omit split and pass "use\_split": "true" or "use\_split": "\<split\_code>" .
 {% endhint %}
 
-#### Mode 2 — Initialize Under Reseller's Own Account & Split to Sub-Merchant(s)
+#### Mode 2 — Initialize Under Reseller's Own Account & Split to Sub Merchant(s)
 
-Use this mode when you want the&#x20;transaction record to remain under your Reseller account\
-while splitting an exact amount or percentage of the payment to one or more sub-merchants.
+Use this mode when you want the&#x20;transaction record to remain under your Reseller account&#x20;while splitting an exact amount or percentage of the payment to one or more sub-merchants.
 
 **How It Works**
 
-1. Authenticate with your   &#x20;Reseller   &#x20;Bearer token and MAC key.
+1. Authenticate with your   &#x20;Reseller   &#x20;service token.
 2. Omit _`sub_merchant_id`_ at the top level — the transaction record stays attributed to your Reseller account.
 3. Inside `split.subaccounts` , pass each sub-merchant's `sub_merchant_id` and share (in kobo for `flat` ,or % for `percentage` ). You do not need to pass `subaccount` or `bank_code` — Moneta verifies reseller ownership and automatically resolves each sub-merchant's configured default settlement account.
 4. For your own reseller cut, you can pass your reseller user ID as `sub_merchant_id` , or pass an explicit `subaccount` + `bank_code` with `"share": "Residue"` (both formats can be mixed in the same `subaccounts` array).
 
-Example A - Reseller-Owned Transaction Splitting by `sub_merchant_id` (Fixed Amount / `flat` )
+Example A - Reseller Owned Transaction Splitting by `sub_merchant_id` (Fixed Amount / `flat` )
 
 ```json
 { 
@@ -112,10 +111,9 @@ Example A - Reseller-Owned Transaction Splitting by `sub_merchant_id` (Fixed Amo
 }
 ```
 
-Out of ₦50,000 (`5000000` kobo), ₦42,000 is automatically routed to sub-merchant\
-`1042's` default settlementaccount and the remaining ₦8,000 (`Residue`) settles to the reseller's Zenith Bank account (`1122334455`).
+Out of ₦50,000 (`5000000` kobo), ₦42,000 is automatically routed to sub merchant&#x20;`1042's` default settlement account and the remaining ₦8,000 (`Residue`) settles to the reseller's Zenith Bank account (`1122334455`).
 
-Example B — Reseller-Owned Transaction Splitting to Multiple Sub-Merchants (`percentage`)
+Example B — Reseller Owned Transaction Splitting to Multiple Sub-Merchants (`percentage`)
 
 ```json
 { 
