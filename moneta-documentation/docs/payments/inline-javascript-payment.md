@@ -20,7 +20,7 @@ Use your test client id and client secret generated on your test environment for
 #### 1. Add the script to your page
 
 ```html
-<script src="https://moneta-pop.com/v1/moneta-inline.js"></script>
+<script src="https://inline.moneta.ng/v1/moneta-inline.js"></script>
 ```
 
 #### 2. Connect your pay button
@@ -156,6 +156,12 @@ Payments that fail or are cancelled don't call `onSuccess`; `onClose` and `onErr
 ### Confirm every payment on your server
 
 Anyone can call your JavaScript callbacks or change the amount on your page, so always confirm a payment from your server before you deliver anything.
+
+
+
+{% hint style="info" %}
+In your backend, use BASE\_URL = https://api.moneta.ng to communicate with moneta gateway api
+{% endhint %}
 
 ```http
 GET {BASE_URL}/api/v2/transaction/{reference}
