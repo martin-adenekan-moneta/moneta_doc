@@ -10,8 +10,8 @@ MonetaPop adds a secure payment window to your website. Your customer pays by ca
 
 You need two keys from **Dashboard → Settings → API**:
 
-* **Public key** (your Client ID). It identifies your business to MonetaPop and is safe to put in web pages and apps.
-* **Secret key** (your Client Secret). Use it only on your server, to confirm payments. Never put it in a web page, a mobile app or a public code repository.
+* **Public key** (visit your [settings page](https://merchant.moneta.ng/account/profile-settings/api-keys)). It identifies your business to MonetaPop and is safe to put in web pages and apps.
+* **Backend Credentials** (your Client ID and Client Secret from the same settings page above). Use it only on your backend server, to confirm payments. Never put it in a web page, a mobile app or a public code repository.
 
 Use your test client id and client secret generated on your test environment for testing purposes.
 
@@ -31,7 +31,7 @@ Use your test client id and client secret generated on your test environment for
 <script>
   MonetaPop.setup({
     button: "payBtn",            // the id of your button (or the element itself)
-    key: "YOUR_CLIENT_ID",
+    key: "YOUR_PUBLIC_KEY",
     email: "customer@example.com",
     amount: 250000,              // in kobo: ₦2,500
     reference: "order_1042",     // optional: your own unique reference
@@ -59,7 +59,7 @@ If you'd rather start the payment yourself (for example after validating a form)
 
 ```js
 MonetaPop.open({
-  key: "YOUR_CLIENT_ID",
+  key: "YOUR_PUBLIC_KEY",
   email: form.email.value,
   amount: cartTotalInKobo,
   onSuccess: confirmOnServer,
@@ -76,11 +76,9 @@ npm install @monetang/moneta-pay
 ```js
 import { MonetaPop } from "@monetang/moneta-pay";
 
-MonetaPop.configure({ baseUrl: "{MONETA_PAY_URL}" });
-
 function PayButton() {
   return (
-    <button onClick={() => MonetaPop.open({ key: "YOUR_CLIENT_ID", email, amount: 250000, onSuccess: confirmOnServer })}>
+    <button onClick={() => MonetaPop.open({ key: "YOUR_PUBLIC_KEY", email, amount: 250000, onSuccess: confirmOnServer })}>
       Pay ₦2,500
     </button>
   );
@@ -93,7 +91,7 @@ The package is safe to import in server-rendered apps; payments only start in th
 
 | **Option**                       | **Required** | **What it does**                                                                                                          |
 | -------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| `key`                            | Yes          | Your public key (Client ID)                                                                                               |
+| `key`                            | Yes          | Your Public Key                                                                                                           |
 | `email`                          | Yes          | The customer's email address                                                                                              |
 | `amount`                         | Yes          | Amount in kobo, from 100 (₦1) to 100,000,000 (₦1,000,000)                                                                 |
 | `reference`                      | No           | Your unique reference for this payment: 4–64 letters, numbers, `.`, `_` or `-`. Moneta creates one if you leave it out    |
@@ -244,15 +242,15 @@ With `testMode: true`, use:
 
 #### Common problems
 
-| W**hat you see**                            | **What to check**                                                                    |
-| ------------------------------------------- | ------------------------------------------------------------------------------------ |
-| The window doesn't open and `onError` fires | Read `error.code` in the error codes table                                           |
-| `domain_not_allowed`                        | Add this website under Allowed Domains & IP Addresses, or test with `testMode: true` |
-| `invalid_key`                               | You're using the secret key, or the wrong mode's key. Use the public key (Client ID) |
-| `duplicate_reference`                       | Create a new reference for each payment attempt                                      |
-| The button stays on "Please wait…"          | The customer's connection; MonetaPop reports `network_error` if it can't connect     |
-| `onSuccess` says `unknown`                  | The connection dropped mid-payment. Check the reference from your server             |
-| Nothing happens on click with `setup`       | Make sure the script loaded before `setup` runs, and the button id is right          |
+| W**hat you see**                            | **What to check**                                                                                |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| The window doesn't open and `onError` fires | Read `error.code` in the error codes table                                                       |
+| `domain_not_allowed`                        | Add this website under Allowed Domains & IP Addresses, or test with `testMode: true`             |
+| `invalid_key`                               | You're using the secret key, or the wrong mode's key. Use the public key from your settings page |
+| `duplicate_reference`                       | Create a new reference for each payment attempt                                                  |
+| The button stays on "Please wait…"          | The customer's connection; MonetaPop reports `network_error` if it can't connect                 |
+| `onSuccess` says `unknown`                  | The connection dropped mid-payment. Check the reference from your server                         |
+| Nothing happens on click with `setup`       | Make sure the script loaded before `setup` runs, and the button id is right                      |
 
 ####
 
