@@ -21,6 +21,7 @@
 * [mCatalyst](mcatalyst/README.md)
   * [List of Banks](mcatalyst/list-of-banks.md)
   * [Disbursements](mcatalyst/disbursements/README.md)
+    * [Send Money](mcatalyst/disbursements/send-money.md)
     * [Create Subscription](mcatalyst/disbursements/create-subscription.md)
     * [Bulk Disbursement](mcatalyst/disbursements/bulk-disbursement.md)
     * [Get Mandates](mcatalyst/disbursements/get-mandates.md)
