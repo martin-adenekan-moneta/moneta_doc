@@ -10,7 +10,7 @@ Receive payments from clients & customers easily by following the steps and samp
 
 Once you have successfully generated your [service token](../authentication-and-service-token.md), generate a hash for your transaction by providing the following data:
 
-<table><thead><tr><th width="180">Fields</th><th width="113">Required</th><th>Description</th></tr></thead><tbody><tr><td>Email</td><td>True</td><td>Your customer's email</td></tr><tr><td>Amount</td><td>True</td><td>Amount to be paid <strong>(in kobo)</strong></td></tr><tr><td>Payment Type</td><td>True</td><td>The type of payment to be initialized  (set it as card)</td></tr><tr><td>channel</td><td>string</td><td>the current payment channel (set it as card)</td></tr><tr><td>Callback URL</td><td>True</td><td>The URL that your customer will be redirected to after payment</td></tr><tr><td>Mac</td><td>True</td><td>Your Mac</td></tr></tbody></table>
+<table><thead><tr><th width="180">Fields</th><th width="113">Required</th><th>Description</th></tr></thead><tbody><tr><td>Email</td><td>True</td><td>Your customer's email</td></tr><tr><td>Amount</td><td>True</td><td>Amount to be paid <strong>(in kobo)</strong></td></tr><tr><td>Payment Type</td><td>True</td><td>The type of payment to be initialized  (set it as card)</td></tr><tr><td>channel</td><td>string</td><td>the current payment channel (set it as card)</td></tr><tr><td>Callback URL</td><td>True</td><td>The URL that your customer will be redirected to after payment</td></tr><tr><td>Mac</td><td>True</td><td>Your Client Mac</td></tr></tbody></table>
 
 {% tabs %}
 {% tab title="JavaScript" %}
@@ -312,7 +312,7 @@ initializeTransaction();
 $endpoint_url = "[ENDPOINT_URL]";
 
 // Replace these placeholders with your actual values
-$x_service_token = "[YOUR_X_SERVICE_TOKEN]"; 
+$x_service_token = "[SERVICE_TOKEN]"; 
 $hmac_hash = "[YOUR_HMAC_SHA512_HASH]";
 
 // --- Request Body ---
@@ -383,7 +383,7 @@ use GuzzleHttp\Exception\RequestException;
 $endpoint_url = "[ENDPOINT_URL]";
 
 // !! IMPORTANT: Replace these placeholders with your actual values !!
-$x_service_token = "[YOUR_X_SERVICE_TOKEN]"; 
+$x_service_token = "[SERVICE_TOKEN]"; 
 $hmac_hash = "[YOUR_HMAC_SHA512_HASH]";
 
 // --- Request Body (PHP Array) ---
@@ -456,7 +456,7 @@ import json
 ENDPOINT_URL = "[ENDPOINT_URL]"
 
 # Replace these placeholders with your actual values
-X_SERVICE_TOKEN = "[YOUR_X_SERVICE_TOKEN]"
+X_SERVICE_TOKEN = "[SERVICE_TOKEN]"
 HMAC_HASH = "[YOUR_HMAC_SHA512_HASH]"
 
 # --- Request Body ---
@@ -518,7 +518,7 @@ public class TransactionInitializer
     private const string EndpointUrl = "[ENDPOINT_URL]";
 
     // Replace these placeholders with your actual values
-    private const string XServiceToken = "[YOUR_X_SERVICE_TOKEN]";
+    private const string XServiceToken = "[SERVICE_TOKEN]";
     private const string HmacHash = "[YOUR_HMAC_SHA512_HASH]";
 
     public static async Task Main()

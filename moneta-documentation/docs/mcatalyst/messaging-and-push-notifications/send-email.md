@@ -30,10 +30,10 @@ Keep attachments small (under 10MB total) and use widely supported file formats 
 
 #### Request Headers
 
-| Parameter       | Type   | Required | Description                                |
-| --------------- | ------ | -------- | ------------------------------------------ |
-| Accept          | string | Required | Must be set to 'application/json'          |
-| X-Service-Token | string | Required | Your service-specific authentication token |
+| Name            | Value                                                            |
+| --------------- | ---------------------------------------------------------------- |
+| Content-Type    | `application/json`                                               |
+| X-Service-Token |  `<`[`service_token`](../../payments/#payment-initialization)`>` |
 
 #### Request Parameters for Email
 

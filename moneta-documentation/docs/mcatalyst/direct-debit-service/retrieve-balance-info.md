@@ -10,10 +10,10 @@ This endpoint checks the balance of a Debit Instruction using the mandate\_ ref 
 
 **Headers**
 
-| Name              | Value              |
-| ----------------- | ------------------ |
-| `Content-Type`    | `application/json` |
-| `X-Service-Token` | `Bearer <token>`   |
+| Name              | Value                                                              |
+| ----------------- | ------------------------------------------------------------------ |
+| `Content-Type`    | `application/json`                                                 |
+| `X-Service-Token` | `<`[`service_token`](../../authentication-and-service-token.md)`>` |
 
 **Body**
 

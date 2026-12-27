@@ -10,10 +10,10 @@ This Endpoint Allows our merchants & clients to validate a Customer Account Numb
 
 **Headers**
 
-| Name              | Value              |
-| ----------------- | ------------------ |
-| `Content-Type`    | `application/json` |
-| `X-Service-Token` | `Bearer <token>`   |
+| Name            | Value                                                            |
+| --------------- | ---------------------------------------------------------------- |
+| Content-Type    | `application/json`                                               |
+| X-Service-Token |  `<`[`service_token`](../../payments/#payment-initialization)`>` |
 
 **Body**
 

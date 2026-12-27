@@ -12,10 +12,10 @@ For Disbursement/Payout, the beneficiary\_account\_number and destination\_bank\
 
 **Headers**
 
-| Name              | Value              |
-| ----------------- | ------------------ |
-| `Content-Type`    | `application/json` |
-| `X-Service-Token` | `Bearer <token>`   |
+| Name            | Value                                                            |
+| --------------- | ---------------------------------------------------------------- |
+| Content-Type    | `application/json`                                               |
+| X-Service-Token |  `<`[`service_token`](../../payments/#payment-initialization)`>` |
 
 **Body**
 

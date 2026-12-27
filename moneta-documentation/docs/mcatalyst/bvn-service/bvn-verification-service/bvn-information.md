@@ -22,7 +22,7 @@ All API requests must include your authentication token in the header. See the G
 {% tab title="Curl" %}
 ```bash
 curl --location --request GET '{{baseUrl}}/v1/kyc/bvn/...............' \
---header 'Authorization: Bearer ...................' \
+--header 'X-Service-Token: ...................' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "bvn": ".................."
@@ -39,7 +39,7 @@ const token = '...................';
 fetch(url, {
   method: 'GET',
   headers: {
-    'Authorization': 'Bearer ' + token
+    'X-Service-Token':  token
   }
      body: JSON.stringify({
     bvn: '..................'
@@ -81,7 +81,7 @@ token = '...................'
 
 # Request headers
 headers = {
-    'Authorization': f'Bearer {token}',
+    'X-Service-Token': token,
     'Content-Type': 'application/json'
 }
 

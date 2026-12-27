@@ -10,10 +10,10 @@ Submit Customer OTP received for BVN validation. Kindly Note that this doesn't v
 
 **Headers**
 
-| Name              | Value              |
-| ----------------- | ------------------ |
-| `Content-Type`    | `application/json` |
-| `X-Service-Token` | `Bearer <token>`   |
+| Name              | Value                                                                 |
+| ----------------- | --------------------------------------------------------------------- |
+| `Content-Type`    | `application/json`                                                    |
+| `X-Service-Token` | `<`[`service_token`](../../../authentication-and-service-token.md)`>` |
 
 **Body**
 

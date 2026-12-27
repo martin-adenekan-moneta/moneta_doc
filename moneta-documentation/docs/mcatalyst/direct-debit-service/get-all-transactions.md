@@ -10,10 +10,10 @@ This endpoint is used to retrieve a list of all debit-Instruction Transaction fo
 
 **Headers**
 
-| Name              | Value              |
-| ----------------- | ------------------ |
-| `Content-Type`    | `application/json` |
-| `X-Service-Token` | `Bearer <token>`   |
+| Name              | Value                                                              |
+| ----------------- | ------------------------------------------------------------------ |
+| `Content-Type`    | `application/json`                                                 |
+| `X-Service-Token` | `<`[`service_token`](../../authentication-and-service-token.md)`>` |
 
 **Body**
 

@@ -46,7 +46,7 @@ All API requests must include your authentication token in the header. See the G
 {% tab title="Curl" %}
 ```bash
 curl -X POST "{{baseUrl}}/v1/kyc/verify" \
-     -H "Authorization: Bearer ........................." \
+     -H "X-Service-Token: ........................." \
      -H "Content-Type: application/json" \
      -d '{
         "bvn": "22222222222",
@@ -66,7 +66,7 @@ const token = '.........................';
 fetch(url, {
   method: 'POST',
   headers: {
-    'Content-Type': 'application/json',
+    'X-Service-Token': '...................',
     'Authorization': 'Bearer ' + token
   },
   body: JSON.stringify({
@@ -93,7 +93,7 @@ $url = $baseUrl.'/v1/kyc/verify';
 
 $response = $client->post($url, [
     'headers' => [
-        'Authorization' => 'Bearer ' . $token,
+        'X-Service-Token' =>   $token,
         'Accept'        => 'application/json',
     ],
     'json' => [
@@ -118,7 +118,7 @@ url = baseUrl+"/v1/kyc/verify"
 token = "........................."
 
 headers = {
-    "Authorization": f"Bearer {token}",
+    "X-Service-Token": token,
     "Content-Type": "application/json"
 }
 

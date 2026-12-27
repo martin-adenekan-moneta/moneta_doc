@@ -1,6 +1,6 @@
 # Step 3: Retrieve BVN Details
 
-After Customer OTP returns a success message you are advised to pragmatically wait for 5-7seconds before calling this endpoint to fetch the BVN details
+After Customer OTP returns a success message you are advised to pragmatically wait for 5-7 seconds before calling this endpoint to fetch the BVN details
 
 ## BVN Details Query
 
@@ -10,10 +10,10 @@ After Customer OTP returns a success message you are advised to pragmatically wa
 
 **Headers**
 
-| Name              | Value              |
-| ----------------- | ------------------ |
-| `Content-Type`    | `application/json` |
-| `X-Service-Token` | `Bearer <token>`   |
+| Name              | Value                                                                 |
+| ----------------- | --------------------------------------------------------------------- |
+| `Content-Type`    | `application/json`                                                    |
+| `X-Service-Token` | `<`[`service_token`](../../../authentication-and-service-token.md)`>` |
 
 **Body**
 

@@ -14,10 +14,10 @@ This method fetches mandates for the currently authenticated user, using optiona
 
 **Headers**
 
-| Name              | Value              |
-| ----------------- | ------------------ |
-| `Content-Type`    | `application/json` |
-| `X-Service-Token` | `Bearer <token>`   |
+| Name              | Value                                                              |
+| ----------------- | ------------------------------------------------------------------ |
+| `Content-Type`    | `application/json`                                                 |
+| `X-Service-Token` | `<`[`service_token`](../../authentication-and-service-token.md)`>` |
 
 **Body**
 

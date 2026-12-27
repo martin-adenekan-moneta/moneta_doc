@@ -24,9 +24,10 @@ Store the reference code from the response to track the status of the notificati
 
 #### Request Headers
 
-| Parameter       | Type   | Required | Description                                |
-| --------------- | ------ | -------- | ------------------------------------------ |
-| X-Service-Token | string | Required | Your service-specific authentication token |
+| Name            | Value                                                            |
+| --------------- | ---------------------------------------------------------------- |
+| Content-Type    | `application/json`                                               |
+| X-Service-Token |  `<`[`service_token`](../../payments/#payment-initialization)`>` |
 
 #### Request Parameters for SMS
 

@@ -33,7 +33,7 @@ fetch(url, {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer ' + token
+    'X-Service-Token':  token
   },
   body: JSON.stringify({
     bvn: '..........',

@@ -14,9 +14,10 @@ This endpoint allows you to retrieve the history of notifications sent through y
 
 #### Request Headers
 
-| Parameter        | Type   | Required | Description                            |
-| ---------------- | ------ | -------- | -------------------------------------- |
-| X-Merchant-Token | string | Required | Your merchant token for authentication |
+| Name            | Value                                                            |
+| --------------- | ---------------------------------------------------------------- |
+| Content-Type    | `application/json`                                               |
+| X-Service-Token |  `<`[`service_token`](../../payments/#payment-initialization)`>` |
 
 #### Optional Query Parameters
 
@@ -29,7 +30,7 @@ This endpoint allows you to retrieve the history of notifications sent through y
 
 ```bash
 curl --location 'https://api.moneta.ng/api/v2/notification/history' \
-  --header 'Accept: application/json' \
+  --header 'X-Service-Token: {{service_token}}' \
   --header 'X-Client-Id: {{client_Id}}' \
   --header 'X-Client-Secret: {{client_secret}}' \
   --header 'X-Merchant-Token: {{merchant_token}}'

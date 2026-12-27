@@ -22,9 +22,10 @@ When a notification shows a "failed" status, check the recipient details and con
 
 #### Request Headers
 
-| Parameter       | Type   | Required | Description                                |
-| --------------- | ------ | -------- | ------------------------------------------ |
-| X-Service-Token | string | Required | Your service-specific authentication token |
+| Name            | Value                                                            |
+| --------------- | ---------------------------------------------------------------- |
+| Content-Type    | `application/json`                                               |
+| X-Service-Token |  `<`[`service_token`](../../payments/#payment-initialization)`>` |
 
 #### Query Parameters
 

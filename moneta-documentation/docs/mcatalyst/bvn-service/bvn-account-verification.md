@@ -10,10 +10,10 @@ This endpoint allows you to perform an account details enquiry against the provi
 
 **Headers**
 
-| Name              | Value              |
-| ----------------- | ------------------ |
-| `Content-Type`    | `application/json` |
-| `X-Service-Token` | `Bearer <token>`   |
+| Name              | Value                                                              |
+| ----------------- | ------------------------------------------------------------------ |
+| `Content-Type`    | `application/json`                                                 |
+| `X-Service-Token` | `<`[`service_token`](../../authentication-and-service-token.md)`>` |
 
 **Body**
 
